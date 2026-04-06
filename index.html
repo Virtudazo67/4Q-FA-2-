@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width='device-width', initial-scale=1.0">
+    <title>Medical Appointment</title>
+    <script src="script.js"></script>
+
+    <style>
+        body {
+             font-family: sans-serif; margin: 20px; line-height: 1.6;
+        }
+        .form-container {
+            max-width: 500px; border: 1px solid #ccc; padding: 20px; border-radius: 8px;
+        }
+        .summary-container {
+            margin-top: 20px; padding: 15px; border-top: 2px solid #333; display: none;
+        }
+        label {
+            display: block; margin-top: 10px; font-weight: bold;
+        }
+        input, select {
+            width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #2c3e50; color: white; cursor: pointer; margin-top: 20px; border: none;
+        }
+        input[type="submit"]:hover {
+            background-color: #34495e; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+    <h2>Appointment booking form</h2>
+   <form id="bookingform" onsubmit="return printSummary()">
+
+   <label for="fullname">Patient Name: </label>
+   <input type="text" id="fullname" required placeholder="Enter full name">
+
+   <label for="idnum">ID #: </label>
+   <input type="text" id="idnum" required placeholder="Enter ID number">
+
+   <label for="service">Service: </label>
+   <select id="service" required>
+    <option value="Dental check-up">Dental check-up (PHP 850)</option>
+    <option value="Eye check-up">Eye check-up (PHP 900)</option>
+    <option value="Physical Exam">Physical Exam (PHP 800)</option>
+   </select>
+
+   <label for="sessions">Sessions (Max of 3): </label>
+   <input type="number" id="sessions" min="1" max="3" required>
+
+   <label for="cusType">Customer type: </label>
+   <select id="cusType" required>
+    <option value="Regular">Regular</option>
+    <option value="PWD/Senior">PWD/Senior</option>
+   </select>
+
+   <input type="submit" value="Book Appointment">
+   </form>
+    </div>
+</form>
+
+    <div id="summary" class="summary-container">
+        <h2>APPOINTMENT SUMMARY</h2>
+    <div id="summarycontent"></div>
+    </div>
+    
+</body>
+</html>
+
+
